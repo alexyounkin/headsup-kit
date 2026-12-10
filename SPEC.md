@@ -1,6 +1,6 @@
 # Spec: the pill and the panel
 
-This spec tells what the widget does and how it looks. It does not tell how to write the code. [PROMPT.md](PROMPT.md) refers to it. Change the numbers to the values that you like.
+What the widget does and how it looks. Change the numbers if you want.
 
 ## 1. Where the pill is
 

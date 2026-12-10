@@ -1,51 +1,37 @@
 # HeadsUp Kit
 
-A starter kit to build your own Mac widget that shows your Claude and Codex plan usage. The widget is a small black pill at the top of the screen. On a MacBook with a camera notch, it wraps around the notch. When you move the pointer over it, a panel opens with each usage window, the percent used and the reset time.
+You pay for your Claude and Codex plans every month. Usage that you do not use is gone at the weekly reset. This kit helps you build a small Mac widget that shows how close you are to each limit. You can then use all of your plan every week, and you do not hit the limit before the week ends.
 
-This kit has no app code. It has an idea, a spec and a prompt. You give the prompt to a coding agent (Claude Code, Codex or a similar tool), and the agent writes the app for you.
+The widget is a small black pill at the top of the screen, around the MacBook camera notch. This kit has no app code. It has a spec and a prompt. A coding agent (Claude Code, Codex or a similar tool) uses them to build the widget for you.
 
-Not affiliated with or endorsed by Anthropic or OpenAI. "Claude", "Claude Code", "Codex" and "ChatGPT" are trademarks of their owners. This kit only refers to them.
+Not affiliated with or endorsed by Anthropic or OpenAI.
 
-> **Read [USAGE-SOURCES.md](USAGE-SOURCES.md) before you build.** Some of the Claude reads use interfaces that Anthropic does not document. One of them is probably not permitted by the current Anthropic terms. The Codex read uses a documented interface.
-
-## What it looks like
-
-These pictures are mock drawings with made-up numbers. They are not screenshots.
-
-The resting pill. Claude's ring is on the left of the notch and Codex's ring is on the right. Each ring shows the window that is nearest to its limit.
+## What it shows
 
 ![Mock of the resting pill around the camera notch](assets/pill.svg)
 
-The panel that opens when you hover. It has one row for each usage window, the reset time and a countdown, the free resets, and a list of limits that reset soon with capacity not used. With two or more Claude accounts, a switch (`1` · `2` · `Both` · `Total`) selects the Claude view.
+- **One ring for each provider.** Green under 60% used, amber from 60%, red from 85%.
+- **Hover for the details.** It shows the 5-hour and weekly windows, the percent used, and when each window resets.
+- **"Use it before it resets."** A reminder shows when a weekly window resets in less than a day and 20% or more is still not used.
+- **More than one Claude account.** You can show each account, `Both`, or a `Total`.
 
 ![Mock of the hover panel with usage rows and the account switch](assets/panel.svg)
 
-## What is in here
+The pictures are mock drawings with made-up numbers.
+
+## Files
 
 | File | What it is for |
 | --- | --- |
-| [PROMPT.md](PROMPT.md) | The build prompt. Paste it into a coding agent to build your own widget. |
-| [SPEC.md](SPEC.md) | The pill and the panel: states, colours, thresholds, the account switch, reset times and reminders. |
-| [USAGE-SOURCES.md](USAGE-SOURCES.md) | How the widget reads Claude and Codex usage, which reads are documented, and what the current terms say. |
-| [CREDITS.md](CREDITS.md) | Open-source projects that do similar work. No code from them is in this kit. |
-| [LEGAL.md](LEGAL.md) | Terms, tokens, trademarks. Read it before you publish anything. |
-| [assets/](assets/) | The two mock drawings above (SVG). |
+| [PROMPT.md](PROMPT.md) | The prompt that you give to a coding agent |
+| [SPEC.md](SPEC.md) | What the pill and the panel do |
+| [USAGE-SOURCES.md](USAGE-SOURCES.md) | Where the numbers come from. **Read the warnings in it before you build.** |
+| [CREDITS.md](CREDITS.md) | Similar open-source projects. No code from them is in this kit. |
+| [LEGAL.md](LEGAL.md) | Terms, tokens, trademarks |
 
-## Quick start
+## Start
 
-1. Read [SPEC.md](SPEC.md). Change the parts that you want to be different.
-2. Read [USAGE-SOURCES.md](USAGE-SOURCES.md). Select the Claude read that you accept (see "Which Claude read to use").
-3. Open a new, empty folder. Give [PROMPT.md](PROMPT.md) to a coding agent, with SPEC.md and USAGE-SOURCES.md.
-4. Let the agent build and test in small steps. Look at the `--snapshot` pictures that it makes.
+1. Read [USAGE-SOURCES.md](USAGE-SOURCES.md) and select the Claude read that you accept.
+2. Give [PROMPT.md](PROMPT.md), SPEC.md and USAGE-SOURCES.md to a coding agent in an empty folder.
 
-## Prerequisites
-
-- A Mac with macOS 14 or later. A camera notch is not necessary: without a notch, the pill is a 22 pt bar.
-- Apple's Command Line Tools (`xcode-select --install`). The prompt asks for `swiftc` only, with no Xcode project.
-- Claude Code, signed in, if you want Claude usage.
-- The Codex CLI or the ChatGPT desktop app, signed in, if you want Codex usage.
-- A coding agent to write the app.
-
-## Where the idea comes from
-
-The idea comes from HeadsUp, a private Mac app that also tracks coding-agent sessions. This kit describes only its usage widget, in new words. It contains no HeadsUp code.
+You need a Mac with macOS 14 or later, Apple's Command Line Tools (`xcode-select --install`), and Claude Code or Codex with a sign-in.
