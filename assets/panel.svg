@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+  <title>Mock: the hover panel with usage rows and the account switch</title>
+  <rect width="900" height="560" fill="#dfe6ee"/>
+  <path d="M220 0 H680 V520 Q680 540 660 540 H240 Q220 540 220 520 Z" fill="#0b0b0c"/>
+  <g font-size="12" fill="#9aa0a6">
+    <text x="244" y="38" letter-spacing="1.5">USAGE</text>
+  </g>
+  <g font-size="12">
+    <rect x="452" y="24" width="204" height="22" rx="11" fill="#1f2023"/>
+    <text x="470" y="39" fill="#9aa0a6">1</text>
+    <text x="500" y="39" fill="#9aa0a6">2</text>
+    <rect x="522" y="26" width="56" height="18" rx="9" fill="#3a3b40"/>
+    <text x="550" y="39" fill="#fff" text-anchor="middle">Both</text>
+    <text x="612" y="39" fill="#9aa0a6" text-anchor="middle">Total</text>
+  </g>
+  <g font-size="14" fill="#e8eaed">
+    <text x="244" y="82" font-weight="600">Claude · Account 1</text>
+    <text x="244" y="110">5h</text>
+    <rect x="290" y="100" width="170" height="8" rx="4" fill="#2a2b2f"/><rect x="290" y="100" width="71" height="8" rx="4" fill="#3ccf6e"/>
+    <text x="472" y="110">42%</text><text x="656" y="110" fill="#9aa0a6" text-anchor="end">15:40 · in 1h 12m</text>
+    <text x="244" y="136">Week</text>
+    <rect x="290" y="126" width="170" height="8" rx="4" fill="#2a2b2f"/><rect x="290" y="126" width="121" height="8" rx="4" fill="#f5a524"/>
+    <text x="472" y="136">71%</text><text x="656" y="136" fill="#9aa0a6" text-anchor="end">Thu 09:00 · in 18h 32m</text>
+
+    <text x="244" y="178" font-weight="600">Claude · Account 2</text>
+    <text x="244" y="206">5h</text>
+    <rect x="290" y="196" width="170" height="8" rx="4" fill="#2a2b2f"/><rect x="290" y="196" width="51" height="8" rx="4" fill="#3ccf6e"/>
+    <text x="472" y="206">30%</text><text x="656" y="206" fill="#9aa0a6" text-anchor="end">14:55 · in 27m</text>
+    <text x="244" y="232">Week</text>
+    <rect x="290" y="222" width="170" height="8" rx="4" fill="#2a2b2f"/><rect x="290" y="222" width="56" height="8" rx="4" fill="#3ccf6e"/>
+    <text x="472" y="232">33%</text><text x="656" y="232" fill="#9aa0a6" text-anchor="end">Mon Dec 14 09:00</text>
+
+    <text x="244" y="274" font-weight="600">Codex</text>
+    <text x="244" y="302">5h</text>
+    <rect x="290" y="292" width="170" height="8" rx="4" fill="#2a2b2f"/><rect x="290" y="292" width="20" height="8" rx="4" fill="#3ccf6e"/>
+    <text x="472" y="302">12%</text><text x="656" y="302" fill="#9aa0a6" text-anchor="end">17:05 · in 2h 37m</text>
+    <text x="244" y="328">Week</text>
+    <rect x="290" y="318" width="170" height="8" rx="4" fill="#2a2b2f"/><rect x="290" y="318" width="39" height="8" rx="4" fill="#3ccf6e"/>
+    <text x="472" y="328">23%</text><text x="656" y="328" fill="#9aa0a6" text-anchor="end">Sat 11:20 · in 2d 21h</text>
+    <text x="244" y="356" fill="#9aa0a6">Free resets: 2 available · first expires Fri 23:59</text>
+    <rect x="588" y="342" width="68" height="20" rx="10" fill="#2a2b2f"/><text x="622" y="356" font-size="12" text-anchor="middle">Use reset</text>
+  </g>
+  <line x1="244" y1="382" x2="656" y2="382" stroke="#2a2b2f"/>
+  <g font-size="12" fill="#f5a524">
+    <text x="244" y="406" letter-spacing="1.5">USE IT BEFORE IT RESETS</text>
+  </g>
+  <g font-size="14" fill="#e8eaed">
+    <text x="244" y="432">Claude · Account 1 · Week: 29% unused</text>
+    <text x="656" y="432" fill="#f5a524" text-anchor="end">in 18h 32m</text>
+  </g>
+  <text x="244" y="500" font-size="12" fill="#6b7075">Settings…   ·   Refresh   ·   Quit</text>
+  <text x="450" y="552" font-size="12" fill="#556" text-anchor="middle">Mock drawing with made-up numbers and generic account names. Not a screenshot.</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+  <title>Mock: the resting pill around a MacBook camera notch</title>
+  <rect width="900" height="260" fill="#dfe6ee"/>
+  <rect width="900" height="34" fill="#f4f6f9" opacity="0.85"/>
+  <text x="18" y="22" font-size="13" fill="#333">  File   Edit   View</text>
+  <path d="M300 0 H600 V22 Q600 34 588 34 H312 Q300 34 300 22 Z" fill="#000"/>
+  <rect x="404" y="0" width="92" height="34" fill="#111"/>
+  <text x="450" y="21" font-size="10" fill="#555" text-anchor="middle">notch</text>
+  <circle cx="324" cy="17" r="9" fill="none" stroke="#333" stroke-width="3"/>
+  <path d="M324 8 A9 9 0 1 1 316.6 22.1" fill="none" stroke="#f5a524" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="352" cy="17" r="4" fill="#3ccf6e"/>
+  <circle cx="368" cy="17" r="4" fill="#e5484d"/>
+  <circle cx="532" cy="17" r="4" fill="#8b8b8b"/>
+  <circle cx="576" cy="17" r="9" fill="none" stroke="#333" stroke-width="3"/>
+  <path d="M576 8 A9 9 0 0 1 584.5 20" fill="none" stroke="#3ccf6e" stroke-width="3" stroke-linecap="round"/>
+  <g font-size="13" fill="#1d2733">
+    <line x1="324" y1="30" x2="150" y2="110" stroke="#1d2733" stroke-width="1"/>
+    <text x="40" y="128">Claude ring: hottest account, tightest window, 71% (amber)</text>
+    <line x1="360" y1="26" x2="330" y2="170" stroke="#1d2733" stroke-width="1"/>
+    <text x="210" y="188">Optional: one dot per open session</text>
+    <line x1="576" y1="30" x2="700" y2="110" stroke="#1d2733" stroke-width="1"/>
+    <text x="600" y="128">Codex ring: 23% (green)</text>
+    <text x="450" y="236" font-size="12" fill="#556" text-anchor="middle">Mock drawing. Not a screenshot. Ring colours: green under 60%, amber 60–84%, red 85% and up, grey = no data.</text>
+  </g>
+</svg>
