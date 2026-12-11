@@ -35,3 +35,7 @@ The pictures are mock drawings with made-up numbers.
 2. Give [PROMPT.md](PROMPT.md), SPEC.md and USAGE-SOURCES.md to a coding agent in an empty folder.
 
 You need a Mac with macOS 14 or later, Apple's Command Line Tools (`xcode-select --install`), and Claude Code or Codex with a sign-in.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

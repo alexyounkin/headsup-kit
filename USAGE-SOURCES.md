@@ -10,7 +10,6 @@ This file tells how the widget gets its numbers. Read the warnings and the [term
 | --- | --- | --- | --- |
 | [A. Usage endpoint with Claude Code's sign-in](#a-claude-usage-endpoint) | Anthropic | **Undocumented** | Can change or break. Gray area under the terms (see below). |
 | [B. Free resets block](#b-claude-free-resets) | Anthropic | **Undocumented** | Sends a Claude Code user agent. Same gray area, and more risk. |
-| [C. Header read for setup-tokens](#c-claude-setup-token-header-read) | Anthropic | **Unofficial** (the headers are not documented for subscription use) | **Probably not permitted** by the current terms. Uses a small part of your plan at each read. |
 | [D. Status-line data](#d-claude-status-line-the-documented-option) | Anthropic | **Documented** | Low. Numbers update only while Claude Code runs. |
 | [E. `account/rateLimits/read` on `codex app-server`](#e-codex-app-server) | OpenAI | **Documented** | Low. Codex does its own sign-in. |
 | [F. `account/rateLimitResetCredit/consume`](#f-codex-free-resets) | OpenAI | **Documented** | Spends a free reset. Ask before each use. |
@@ -56,28 +55,6 @@ Some Claude plans get free limit resets. The same endpoint lists them. **Undocum
 - **Never** spend a Claude reset from the app. Open `https://claude.ai/settings/usage` instead.
 - **Risk:** this read tells Anthropic's server that it is Claude Code when it is not. Think about this before you add it. You can leave it out: the widget works without free resets.
 
-### C. Claude setup-token header read
-
-A token from `claude setup-token` has only the inference scope. It does not have `user:profile`. So read A answers **HTTP 403** with the error `oauth_scope_insufficient`. **Unofficial.**
-
-HeadsUp has a second way for these tokens:
-
-- Send the smallest possible model request: `POST https://api.anthropic.com/v1/messages` with `Authorization: Bearer <token>`, `anthropic-beta: oauth-2025-04-20`, `anthropic-version: 2023-06-01`, a Haiku model, `max_tokens: 1` and a one-word user message.
-- Do not use the reply text. Read the response headers:
-
-| Header | Value |
-| --- | --- |
-| `anthropic-ratelimit-unified-5h-utilization` | 5-hour use, 0 to 1 |
-| `anthropic-ratelimit-unified-5h-reset` | 5-hour reset, Unix seconds |
-| `anthropic-ratelimit-unified-7d-utilization` | weekly use, 0 to 1 |
-| `anthropic-ratelimit-unified-7d-reset` | weekly reset, Unix seconds |
-
-- A 429 reply can also have these headers. Use them if they are there.
-- These headers do not give free resets. An account on this read shows none.
-- For an extra account with a bare token (or credentials JSON without `user:profile`), go directly to this read. Do not try read A first and get a 403 at each poll.
-- **Cost:** each read uses a small part of your plan (about 23 tokens). At one read each 5 minutes, that is about 6,600 tokens each day for each account.
-- **Risk:** this read uses a subscription token for a model request from an app that is not Claude Code. The current Anthropic text does not permit that (see [terms check](#terms-check)). We recommend that you do **not** use read C. Use read A with a full Claude Code sign-in, or read D.
-
 ### D. Claude status line: the documented option
 
 Claude Code gives status-line scripts a JSON object on stdin. For Pro, Max and Ultra plans, that object has `rate_limits.five_hour` and `rate_limits.seven_day`, each with `used_percentage` (0 to 100) and `resets_at` (Unix seconds). These fields show only after the first model reply in a session, and Claude Code removes a window after its reset time. A short status-line script can write these numbers to a file, and the widget can read the file. **Documented** in the Claude Code status-line docs.
@@ -91,7 +68,7 @@ Claude Code gives status-line scripts a JSON object on stdin. For Pro, Max and U
 | --- | --- |
 | The lowest risk | D only |
 | The full panel for your Claude Code sign-in | A (and B if you accept the risk) |
-| A second account | A with a second Claude Code sign-in (`CLAUDE_CONFIG_DIR`). Not C. |
+| A second account | A with a second Claude Code sign-in (`CLAUDE_CONFIG_DIR`). |
 
 ## Codex
 
@@ -118,14 +95,13 @@ Codex has a JSON-RPC interface: `codex app-server`. OpenAI documents it (see the
 
 Checked on December 10, 2026, with a short read of the current public text. This is not legal advice. Read the terms again yourself.
 
-**Anthropic.** Result: reads A and B are in a gray area. Read C is probably not permitted.
+**Anthropic.** Result: reads A and B are in a gray area.
 
 - The [Claude Code legal and compliance page](https://code.claude.com/docs/en/legal-and-compliance) says that OAuth sign-in "is intended exclusively for purchasers of Claude Free, Pro, Max, Ultra, Team, and Enterprise subscription plans and is designed to support ordinary use of Claude Code and other native Anthropic applications." It also says that developers may not "route requests through Free, Pro, Max, or Ultra plan credentials on behalf of their users" and "may not collect, store, or intermediate Claude.ai credentials or session tokens".
 - The [Consumer Terms](https://www.anthropic.com/legal/consumer-terms) do not permit you to access the Services "through automated or non-human means, whether through a bot, script, or otherwise", except with an API key or where Anthropic explicitly permits it.
 - What this means for the kit:
   - **A:** your own app reads your own usage with Claude Code's token, from your own Keychain. It sends no model requests and acts for no other person. The text does not name this case. It is automated access to an undocumented endpoint with a subscription token, so it is a gray area. Anthropic can stop it or call it a violation.
   - **B:** the same as A, and the request also identifies as Claude Code. That adds risk.
-  - **C:** this is a model request with a subscription token from an app that is not Claude Code. The current text does not permit that. Do not use it unless Anthropic changes its rules.
   - **D:** a status-line script is a documented Claude Code feature. This is the safe option.
 - Do not ship an app to other people that reads their Claude tokens. That is the "collect, store, or intermediate" case.
 
