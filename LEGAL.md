@@ -5,7 +5,7 @@ This is not legal advice. It lists the limits that this kit tries to stay inside
 ## Plan terms
 
 - The widget reads your own usage from your own accounts on your own Mac. It sends no data to other persons.
-- Anthropic: the current Claude Code docs say that Claude subscription sign-in (OAuth) is for Claude Code and Anthropic's own apps. The Consumer Terms do not permit access "through automated or non-human means" without an API key or explicit permission. The Claude reads in this kit use Claude Code's sign-in from your Keychain. The `/api/oauth/usage` read and the free-reset read are undocumented. The Haiku header read for setup-tokens sends a model request with a subscription token from an app that is not Claude Code, and the current text does not permit that. See [USAGE-SOURCES.md](USAGE-SOURCES.md#terms-check) for the full result.
+- Anthropic: the current Claude Code docs say that Claude subscription sign-in (OAuth) is for Claude Code and Anthropic's own apps. The Consumer Terms do not permit access "through automated or non-human means" without an API key or explicit permission. The Claude reads in this kit use Claude Code's sign-in from your Keychain. The `/api/oauth/usage` read and the free-reset read are undocumented. See [USAGE-SOURCES.md](USAGE-SOURCES.md#terms-check) for the full result.
 - OpenAI: the Codex read uses `account/rateLimits/read` on `codex app-server`, which OpenAI documents. Codex does its own sign-in. The OpenAI Terms of Use do not permit you to "automatically or programmatically extract data or Output", or to "circumvent any rate limits". Use only the documented app-server calls, and do not use the widget to get around a limit.
 - These terms change. Before you publish your build, read them again.
 
