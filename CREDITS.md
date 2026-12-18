@@ -1,21 +1,13 @@
-# Credits: inspired by and see also
+# Credits and design references
 
-This kit contains no code from the projects below. It contains no code at all. It refers to them because they do similar work, and they are good references for ideas and API knowledge.
+This kit contains no code or artwork from the projects below. They are references, not dependencies.
 
-| Project | License | What it is | Why it is useful |
-| --- | --- | --- | --- |
-| [farouqaldori/vibe-notch](https://github.com/farouqaldori/vibe-notch) (formerly claude-island; the old URL redirects) | Apache-2.0 | A notch overlay for Claude Code sessions | The idea of a pill around the camera notch |
-| [steipete/CodexBar](https://github.com/steipete/CodexBar) | MIT | Menu-bar usage meters for many providers, Codex and Claude included | Meters, reset countdowns, and the two usage reads that USAGE-SOURCES.md describes. Read only its Claude and Codex providers. |
-| [vinzdg/codenotch](https://github.com/vinzdg/codenotch) | MIT | A notch app for coding agents and their usage | Session status and usage in the notch |
-| [wxtsky/CodeIsland](https://github.com/wxtsky/CodeIsland) | MIT | A notch status panel for many coding agents | Support for more agents than Claude and Codex |
-| [rutmehta/Atoll](https://github.com/rutmehta/Atoll) | MIT | A notch hub with Claude Code and Codex monitoring | Notch layout and usage display |
+| Project | Reference | Upstream license |
+|---|---|---|
+| [Vibe Notch (formerly Claude Island)](https://github.com/farouqaldori/vibe-notch) | Session status near the camera notch | [Apache-2.0](https://github.com/farouqaldori/vibe-notch/blob/10f1d240e2b4965c2e3c82a3a916458d0541b2be/LICENSE.md), Copyright 2025 Farouq Aldori |
+| [CodexBar](https://github.com/steipete/CodexBar) | Menu bar usage meters and reset countdowns | [MIT](https://github.com/steipete/CodexBar/blob/1a9a8cba8b445d351b10a263bbe7317e8b0cd486/LICENSE), Copyright (c) 2026 Peter Steinberger |
+| [codenotch](https://github.com/vinzdg/codenotch) | Session status and usage | MIT |
+| [CodeIsland](https://github.com/wxtsky/CodeIsland) | Status panels for coding agents | MIT |
+| [Atoll](https://github.com/rutmehta/Atoll) | Notch layout | MIT |
 
-Licenses were read from each project's repository. Check them again before you use a project.
-
-## If you copy code
-
-Ideas, layouts and API knowledge are free to use. Copied code is not. If you or your coding agent copies code from one of these projects:
-
-- **MIT:** put the project's copyright line and its MIT license text next to the code that you copied.
-- **Apache-2.0:** keep the license text and any NOTICE file, and mark the files that you changed.
-- Record the project and its license in your own CREDITS file.
+The [kit license](LICENSE) does not grant rights to third-party material. If you reuse anything from another project, check the exact revision and its license. Keep applicable copyright and license notices. For Apache-2.0 material, mark modified files and retain applicable NOTICE content.

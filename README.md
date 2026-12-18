@@ -1,41 +1,46 @@
 # HeadsUp Kit
 
-You pay for your Claude and Codex plans every month. Usage that you do not use is gone at the weekly reset. This kit helps you build a small Mac widget that shows how close you are to each limit. You can then use all of your plan every week, and you do not hit the limit before the week ends.
+Build a small Mac widget that shows how much of your Claude Code and Codex plans you’ve used and when each limit resets.
 
-The widget is a small black pill at the top of the screen, around the MacBook camera notch. This kit has no app code. It has a spec and a prompt. A coding agent (Claude Code, Codex or a similar tool) uses them to build the widget for you.
+**This is a design kit, not an app.** It includes a prompt, a specification and two mockups. There’s no executable, installer or download to run. A coding agent writes the app on your Mac.
+
+## Start here
+
+You need macOS 14 or later, Apple’s Command Line Tools and a coding agent that can work in a local folder. An offline demo needs no provider account. Live readings require a supported plan and a signed-in CLI for each source you choose.
+
+Give your agent the repository link and this instruction:
+
+> Start with [PROMPT.md](PROMPT.md). Build the offline demo in a new folder first. Show me the results before connecting either source. Ask before running commands, installing anything or changing settings.
+
+## What to build
+
+![Design sketch: two rings around a camera notch](assets/pill.svg)
+
+The left ring represents Claude Code. The right ring represents Codex. Each shows the highest percentage used across that provider’s current windows. Hover to see each percentage, the local reset time and a countdown.
+
+![Example panel with five-hour and weekly usage, reset times and optional Codex reset count](assets/panel.svg)
+
+These drawings use invented values. [SPEC.md](SPEC.md) describes the layout and tests.
+
+## Choose either source or both
+
+- **Claude Code:** Use the documented status line. Readings depend on activity and plan support. Keep any existing status line intact.
+- **Codex:** Use the documented app-server read through a trusted CLI path you supply. The CLI can contact OpenAI. Extra reset counts are optional and read-only.
+
+See [usage sources](USAGE-SOURCES.md) for the data each interface provides. The design excludes session tracking, account switching and automatic actions. Check your plan’s [terms](LEGAL.md) before enabling a live source.
+
+## Optional agent tip
+
+This kit does not connect to an agent or monitor your account. For a one-time check, type only the window lengths, percentages and time left into a trusted chat. A hosted chat sends those numbers outside your Mac. Do not share account details or screenshots.
+
+> Example: 5h window 88% used, 42 minutes left. Week 71% used, 18 hours left. Which resets first? Flag usage at 85% or more. Flag at least 20% unused with a day or less left. Mention a longer countdown only if I supply it. Don’t take action.
+
+Here the five-hour window resets first. The week has 29% left. These are ordinary renewals, not extra reset credits.
+
+## Credits
+
+Design references: [Vibe Notch (formerly Claude Island)](https://github.com/farouqaldori/vibe-notch) for session status near the notch and [CodexBar](https://github.com/steipete/CodexBar) for menu bar usage meters. This kit includes no code or artwork from either project.
+
+[Credits and notices](CREDITS.md) · [MIT license](LICENSE)
 
 Not affiliated with or endorsed by Anthropic or OpenAI.
-
-## What it shows
-
-![Mock of the resting pill around the camera notch](assets/pill.svg)
-
-- **One ring for each provider.** Green under 60% used, amber from 60%, red from 85%.
-- **Hover for the details.** It shows the 5-hour and weekly windows, the percent used, and when each window resets.
-- **"Use it before it resets."** A reminder shows when a weekly window resets in less than a day and 20% or more is still not used.
-- **More than one Claude account.** You can show each account, `Both`, or a `Total`.
-
-![Mock of the hover panel with usage rows and the account switch](assets/panel.svg)
-
-The pictures are mock drawings with made-up numbers.
-
-## Files
-
-| File | What it is for |
-| --- | --- |
-| [PROMPT.md](PROMPT.md) | The prompt that you give to a coding agent |
-| [SPEC.md](SPEC.md) | What the pill and the panel do |
-| [USAGE-SOURCES.md](USAGE-SOURCES.md) | Where the numbers come from. **Read the warnings in it before you build.** |
-| [CREDITS.md](CREDITS.md) | Similar open-source projects. No code from them is in this kit. |
-| [LEGAL.md](LEGAL.md) | Terms, tokens, trademarks |
-
-## Start
-
-1. Read [USAGE-SOURCES.md](USAGE-SOURCES.md) and select the Claude read that you accept.
-2. Give [PROMPT.md](PROMPT.md), SPEC.md and USAGE-SOURCES.md to a coding agent in an empty folder.
-
-You need a Mac with macOS 14 or later, Apple's Command Line Tools (`xcode-select --install`), and Claude Code or Codex with a sign-in.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
