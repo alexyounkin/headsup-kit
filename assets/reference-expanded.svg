@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="910" viewBox="0 0 1120 910" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>Expanded personal layout with example sessions, plan windows and original reset-control placement</title>
+  <desc>All numbers and names are invented. A and B replace provider marks. Reset pills are inert drawings. The included widget has no reset action or session list.</desc>
+  <rect width="1120" height="910" fill="#eef2f6"/>
+  <text x="36" y="46" fill="#172537" font-size="25" font-weight="700">02 / Expanded</text>
+  <text x="1084" y="44" text-anchor="end" fill="#455972" font-size="15">PERSONAL LAYOUT   ·   ILLUSTRATION ONLY</text>
+  <g transform="translate(36 80) scale(1.7)">
+    <path d="M0 0H420V402Q420 420 402 420H18Q0 420 0 402Z" fill="#000"/>
+    <path d="M120 0H300V22Q300 31 291 31H129Q120 31 120 22Z" fill="#111317"/>
+    <circle cx="210" cy="15.5" r="3.1" fill="#232832"/>
+    <g stroke-width="2" fill="none" stroke-linecap="round">
+      <circle cx="21.5" cy="18" r="7" stroke="#2e2e2e"/>
+      <circle cx="21.5" cy="18" r="7" stroke="#ffb840" stroke-dasharray="31.23 44" transform="rotate(-90 21.5 18)"/>
+      <circle cx="398.5" cy="18" r="7" stroke="#2e2e2e"/>
+      <circle cx="398.5" cy="18" r="7" stroke="#ff524d" stroke-dasharray="38.7 44" transform="rotate(-90 398.5 18)"/>
+    </g>
+    <g font-weight="700" text-anchor="middle">
+      <text x="21.5" y="20.5" fill="#ccc" font-size="6.5">A</text>
+      <text x="48" y="22.5" fill="#40db73" font-size="12.5">A</text>
+      <text x="372" y="22.5" fill="#ff524d" font-size="12.5">B</text>
+      <text x="398.5" y="20.5" fill="#ccc" font-size="6.5">B</text>
+    </g>
+    <g fill="#777" font-size="9.5" font-weight="600" letter-spacing=".6">
+      <text x="16" y="62">NEEDS A RESPONSE</text>
+      <text x="16" y="132">WORKING</text>
+      <text x="16" y="198">USAGE</text>
+    </g>
+    <rect x="16" y="74" width="26" height="26" rx="7.28" fill="#cc7352"/>
+    <rect x="16" y="144" width="26" height="26" rx="7.28" fill="#474747"/>
+    <g fill="white" text-anchor="middle" font-size="14.5" font-weight="700">
+      <text x="29" y="92">A</text><text x="29" y="162">B</text>
+    </g>
+    <circle cx="40.6" cy="98.6" r="4.42" stroke="#000" stroke-width="2" fill="#40db73"/>
+    <circle cx="40.6" cy="168.6" r="4.42" stroke="#000" stroke-width="2" fill="#ff524d"/>
+    <g fill="#fff" font-size="12" font-weight="600">
+      <text x="53" y="85">Choose a sample color</text>
+      <text x="53" y="155">Build the demo</text>
+    </g>
+    <g fill="#adadad" font-size="11">
+      <text x="53" y="100">Which shade should I use?</text>
+      <text x="53" y="170">Working for 4m</text>
+    </g>
+    <g fill="#777" font-size="10" text-anchor="end">
+      <text x="375" y="85">Example A</text><text x="375" y="155">Example B</text>
+      <text x="400" y="90" font-size="13">×</text>
+    </g>
+    <rect x="330" y="186" width="32" height="15" rx="4" fill="#292929"/>
+    <g fill="#888" font-size="9.5" text-anchor="middle">
+      <text x="300" y="197">1</text><text x="318" y="197">2</text>
+      <text x="346" y="197" fill="#f2f2f2" font-weight="600">Both</text><text x="383" y="197">Total</text>
+    </g>
+    <g fill="#d9d9d9" font-size="11" font-weight="600">
+      <text x="16" y="220" font-size="10">A</text><text x="31" y="220">Claude</text>
+      <text x="16" y="286" font-size="10">A</text><text x="31" y="286">Sample 2</text>
+      <text x="16" y="332" font-size="10">B</text><text x="31" y="332">Codex</text>
+    </g>
+    <g fill="#8c8c8c" font-size="10.5" font-weight="500">
+      <text x="92" y="220">5h</text><text x="92" y="240">Week</text>
+      <text x="92" y="286">5h</text><text x="92" y="306">Week</text>
+      <text x="92" y="332">5h</text><text x="92" y="352">Week</text>
+    </g>
+    <g stroke="#1f1f1f" stroke-width="5" stroke-linecap="round">
+      <path d="M133.5 216H218.5 M133.5 236H218.5 M133.5 282H218.5 M133.5 302H218.5 M133.5 328H218.5 M133.5 348H218.5"/>
+      <path d="M133.5 216H166.3 M133.5 282H155.5 M133.5 302H158.2 M133.5 348H149.2" stroke="#40db73"/>
+      <path d="M133.5 236H192.4" stroke="#ffb840"/>
+      <path d="M133.5 328H207.7" stroke="#ff524d"/>
+    </g>
+    <g fill="white" font-size="10.5" font-weight="600" text-anchor="end">
+      <text x="260" y="220">42%</text><text x="260" y="240">71%</text>
+      <text x="260" y="286">30%</text><text x="260" y="306">33%</text>
+      <text x="260" y="332">88%</text><text x="260" y="352">23%</text>
+    </g>
+    <g fill="#888" font-size="10.5">
+      <text x="267" y="220">resets 15:40 · 1h 12m</text>
+      <text x="267" y="240" fill="#ffb840">resets Fri 09:00 · 18h 32m</text>
+      <text x="267" y="286">resets 14:55 · 27m</text>
+      <text x="267" y="306">resets Sun 14:28 · 3d</text>
+      <text x="267" y="332">resets 15:10 · 42m</text>
+      <text x="267" y="352">resets Sat 17:28 · 2d 3h</text>
+    </g>
+    <circle cx="97" cy="256" r="5" fill="#73bfff"/><circle cx="97" cy="368" r="5" fill="#ffb840"/>
+    <g fill="#000" font-size="9" font-weight="700" text-anchor="middle"><text x="97" y="259">↺</text><text x="97" y="371">↺</text></g>
+    <g fill="#b3b3b3" font-size="10.5">
+      <text x="107" y="260">1 free reset · Expires Mon 14:28 (4d)</text>
+      <text x="107" y="372">2 free resets · First expires Sat 14:28 (2d)</text>
+    </g>
+    <rect x="335" y="248" width="69" height="16" rx="8" fill="#242424"/>
+    <rect x="345" y="360" width="59" height="16" rx="8" fill="#242424"/>
+    <g fill="#d9d9d9" font-size="10" font-weight="600" text-anchor="middle">
+      <text x="369.5" y="259.5">Use reset ↗</text><text x="374.5" y="371.5">Use reset</text>
+    </g>
+    <text x="343" y="403" fill="#aaa" font-size="13">⚙</text>
+    <text x="404" y="403" fill="#999" font-size="10.5" text-anchor="end">Clear all</text>
+  </g>
+  <g fill="none" stroke="#758ba3" stroke-width="1.5">
+    <path d="M750 110H785M750 229H785M750 409H785M750 481H769V516H785M750 706H769V651H785M750 706H780V740H785"/>
+  </g>
+  <g fill="#152b41" font-size="19" font-weight="700">
+    <text x="798" y="116">Camera row</text>
+    <text x="798" y="235">Session list</text>
+    <text x="798" y="415">Usage selector</text>
+    <text x="798" y="522">Ordinary renewal</text>
+    <text x="798" y="657">Extra reset credits</text>
+    <text x="798" y="746">Reference only</text>
+  </g>
+  <g fill="#465d75" font-size="16">
+    <text x="798" y="142">The marks stay at the edges.</text>
+    <text x="798" y="166">A and B replace real logos.</text>
+    <text x="798" y="261">24 pt heading, 46 pt row.</text>
+    <text x="798" y="285">A 26 pt tile holds a white mark</text>
+    <text x="798" y="309">and a separate status dot.</text>
+    <text x="798" y="441">Two example Claude accounts.</text>
+    <text x="798" y="465">Both shows each one separately.</text>
+    <text x="798" y="548">Window, bar, percent used,</text>
+    <text x="798" y="572">local clock and time left.</text>
+    <text x="798" y="681">Count and expiry below usage.</text>
+    <text x="798" y="770">The action pills are drawings.</text>
+    <text x="798" y="794">Window Meter is read-only.</text>
+  </g>
+  <rect x="36" y="828" width="1048" height="56" rx="10" fill="#dfe7ef"/>
+  <text x="58" y="862" font-size="17" fill="#24394e">Illustrative Thursday, 14:28   ·   Invented readings and sessions   ·   Not the included app or a live screenshot</text>
+</svg>

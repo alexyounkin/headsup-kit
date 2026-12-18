@@ -4,6 +4,8 @@ See how much of your Claude Code and Codex plans you’ve used without leaving y
 
 **Source preview.** Window Meter is included as Swift source. The offline demo and synthetic checks passed on Apple silicon. **Live readings have not been verified.** No prebuilt app or installer is included.
 
+**Want the look from the video?** See the [annotated personal layout and official logo sources](VISUAL-REFERENCE.md). It shows where the marks, session indicators, usage bars and resets sit. Window Meter uses original letter badges, has no session list and cannot spend reset credits.
+
 If a coding agent opened this link, start with [PROMPT.md](PROMPT.md). Offer the included widget first and the custom kit second.
 
 | | Included app · recommended | Custom kit |

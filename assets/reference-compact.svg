@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>Compact personal layout, annotated with synthetic data and substitute letters</title>
+  <desc>Left to right: Claude usage ring, Claude session, camera gap, Codex session and Codex usage ring. A and B stand in for logos.</desc>
+  <rect width="1000" height="440" fill="#eef2f6"/>
+  <text x="42" y="45" fill="#172537" font-size="24" font-weight="700">01 / Compact</text>
+  <text x="958" y="43" text-anchor="end" fill="#455972" font-size="15">PERSONAL LAYOUT   ·   ILLUSTRATION ONLY</text>
+  <rect x="35" y="77" width="930" height="86.4" fill="#fff"/>
+  <g transform="translate(118.4 77) scale(2.4)">
+    <path d="M0 0H318V26Q318 36 308 36H10Q0 36 0 26Z" fill="#000"/>
+    <path d="M69 0H249V22Q249 31 240 31H78Q69 31 69 22Z" fill="#111317"/>
+    <circle cx="159" cy="15.5" r="3.1" fill="#232832"/>
+    <g stroke-width="2" fill="none" stroke-linecap="round">
+      <circle cx="21.5" cy="18" r="7" stroke="#2e2e2e"/>
+      <circle cx="21.5" cy="18" r="7" stroke="#ffb840" stroke-dasharray="31.23 44" transform="rotate(-90 21.5 18)"/>
+      <circle cx="296.5" cy="18" r="7" stroke="#2e2e2e"/>
+      <circle cx="296.5" cy="18" r="7" stroke="#ff524d" stroke-dasharray="38.7 44" transform="rotate(-90 296.5 18)"/>
+    </g>
+    <g font-weight="700" text-anchor="middle">
+      <text x="21.5" y="20.5" fill="#ccc" font-size="6.5">A</text>
+      <text x="48" y="22.5" fill="#40db73" font-size="12.5">A</text>
+      <text x="270" y="22.5" fill="#ff524d" font-size="12.5">B</text>
+      <text x="296.5" y="20.5" fill="#ccc" font-size="6.5">B</text>
+    </g>
+  </g>
+  <g stroke="#71859b" fill="none" stroke-width="1.5">
+    <path d="M170 146V208H97V224M234 144V245H284V262M766 144V245H716V262M830 146V208H903V224"/>
+    <path d="M284 178V192M284 185H716M716 178V192"/>
+  </g>
+  <g fill="#182b40" text-anchor="middle" font-size="17" font-weight="600">
+    <text x="110" y="247">Claude · 71%</text>
+    <text x="284" y="286">Needs a response</text>
+    <text x="716" y="286">Working</text>
+    <text x="890" y="247">Codex · 88%</text>
+    <text x="500" y="211">180 pt camera gap</text>
+  </g>
+  <g fill="#495f78" text-anchor="middle" font-size="15">
+    <text x="110" y="269">15 pt ring slot</text>
+    <text x="284" y="308">12.5 pt session mark</text>
+    <text x="716" y="308">12.5 pt session mark</text>
+    <text x="890" y="269">15 pt ring slot</text>
+    <text x="500" y="232">Example size only</text>
+  </g>
+  <rect x="35" y="343" width="930" height="71" rx="12" fill="#dfe7ef"/>
+  <g font-size="16" fill="#25394e">
+    <text x="57" y="372" font-weight="600">A = Claude Spark slot     ·     B = OpenAI Blossom slot for Codex     ·     Letters are placeholders</text>
+    <text x="57" y="396">36 pt sample height   /   14 pt outer inset   /   12 pt ring-to-session gap   /   10 pt bottom corners</text>
+  </g>
+</svg>

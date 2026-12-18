@@ -7,6 +7,8 @@ When someone shares this repository or says “Start with PROMPT.md”, offer th
 
 Even if the request says “build this for me”, recommend the included source before writing a new app. Ask “Included or custom?” and wait unless they already chose. This is an offline-tested source preview. Live readings are not verified. Both paths target Mac plan usage, not session status. A web-only chat can give instructions, but cannot build on someone’s Mac.
 
+**Matching the video:** Show [the annotated visual reference and official logo sources](VISUAL-REFERENCE.md). Use the measurements as design guidance only. Keep the supplied letter badges unless the user provides assets and permission for the intended use. Do not fetch or trace logos, add session access or implement the pictured reset actions. The included widget is read-only.
+
 **Included:** Read [SETUP.md](SETUP.md), [USAGE-SOURCES.md](USAGE-SOURCES.md) and [LEGAL.md](LEGAL.md). Ask before running local commands. Run `sh setup.sh`. Show the test result, the image at `Preview:` and the exact `Built:` path. Ask before running the printed `Try offline:` command. Stop on failure.
 
 **Custom:** Follow [CUSTOM.md](CUSTOM.md) and [SPEC.md](SPEC.md). Do not modify the included app. Show a synthetic demo and test results first.
