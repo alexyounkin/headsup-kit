@@ -1,31 +1,14 @@
-# Build prompt
+# Start here
 
-If a user sends this repository link or says “Start with PROMPT.md”, follow the instructions below. This repository contains documentation and mockups only. Do not look for an existing app or run an installer.
+When someone shares this repository or says “Start with PROMPT.md”, offer these options in order:
 
-## 1. Agree on the scope
+1. **Use the included app (recommended).** Build Window Meter from the supplied Swift source. Test the demo first. Then choose Claude Code, Codex or both.
+2. **Build a custom widget.** Use the design kit and a separate folder to write and test new code.
 
-Read [SPEC.md](SPEC.md), [USAGE-SOURCES.md](USAGE-SOURCES.md), [LEGAL.md](LEGAL.md) and [CREDITS.md](CREDITS.md). Explain the two optional sources and their limits. Ask for a neutral app name and a new empty folder. Ask before running commands. If you cannot run commands on the user’s Mac, say so.
+Even if the request says “build this for me”, recommend the included source before writing a new app. Ask “Included or custom?” and wait unless they already chose. This is an offline-tested source preview. Live readings are not verified. Both paths target Mac plan usage, not session status. A web-only chat can give instructions, but cannot build on someone’s Mac.
 
-Check macOS 14 or later and Apple’s Swift compiler with `sw_vers -productVersion` and `xcrun swiftc --version`. If tools are missing, stop and explain how the user can install Apple’s Command Line Tools.
+**Included:** Read [SETUP.md](SETUP.md), [USAGE-SOURCES.md](USAGE-SOURCES.md) and [LEGAL.md](LEGAL.md). Ask before running local commands. Run `sh setup.sh`. Show the test result, the image at `Preview:` and the exact `Built:` path. Ask before running the printed `Try offline:` command. Stop on failure.
 
-## 2. Build an offline demo
+**Custom:** Follow [CUSTOM.md](CUSTOM.md) and [SPEC.md](SPEC.md). Do not modify the included app. Show a synthetic demo and test results first.
 
-Write independent Swift code using AppKit and SwiftUI. Use a unique bundle identifier. Build for the current Mac with Apple’s tools and an ad hoc signature. Use original shapes or text, not provider logos. Do not copy source code or media from another project.
-
-Build the notch pill, hover panel and source controls from the specification. Start with both live sources off. Test with made-up values, a synthetic status line and a fake CLI. Display **Demo** while showing sample data. Do not read real files, sign-ins or settings to make the demo.
-
-Show the user a preview, the local build path and actual test results. Ask before opening the app. Wait for a separate decision on each live source.
-
-## 3. Enable only approved sources
-
-- **Claude Code:** Use only the documented `rate_limits` status-line fields. Give the user the proposed command and explain that the full input can contain private data. Let the user configure it. If a command is already present, skip this source. Do not replace or chain it.
-- **Codex:** Use only the absolute path to a trusted executable supplied by the user. Explain that the CLI can contact OpenAI. Use the documented app-server handshake and `account/rateLimits/read` only.
-- **Neither:** Leave the app in demo mode. Do not search for accounts or executables.
-
-Never inspect credentials, transcripts, personal configuration or browsing history. No undocumented requests, account changes, remote notifications, analytics, background login items or external exports. Do not take actions on usage limits. Stop if a provider, permission or billing prompt is unexpected.
-
-## 4. Verify and hand over
-
-Run the [acceptance checks](SPEC.md#acceptance-checks). Ask the user to compare live values in each enabled provider’s own interface. Do not capture screenshots of real data. Label any untested behavior clearly.
-
-Ask before installation. Never bypass macOS security. Show how to pause a source, quit and remove the build. If the user added a status-line command, explain how to remove only that addition before deleting the app. Leave all other settings and files intact.
+**For both:** Ask before launch or installation. Obtain separate consent for each source. Default to no connections. Use only documented Claude Code status-line fields and the user-supplied native Codex CLI. Explain the CLI’s network access and local logging. Never discover executables or accounts, inspect credentials, read session files, replace a status line, change settings, add telemetry or spend reset credits. Give the person the optional setup snippet to apply themselves. Do not bypass Gatekeeper. Explain how to disconnect and remove the app. Distinguish synthetic tests from verified live readings.

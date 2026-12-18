@@ -1,6 +1,8 @@
 # License and provider terms
 
-The [MIT license](LICENSE) covers this kit. Keep its copyright and permission notice with copies or substantial portions. The kit includes documentation and original mockups, not provider software. See [credits](CREDITS.md) for design references.
+The [MIT license](LICENSE) covers the included widget source, scripts, documentation and original mockups. Keep its copyright and permission notice with copies or substantial portions. No provider software is included. See [credits](CREDITS.md) for design references.
+
+This is a local source preview. The build uses an ad hoc signature, not a Developer ID signature. No notarized binary is offered. Keep macOS security protections enabled.
 
 ## Before enabling a live source
 
