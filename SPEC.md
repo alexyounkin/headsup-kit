@@ -1,6 +1,6 @@
 # Mac usage widget specification
 
-Target macOS 14 or later. This is a design for a new app. The illustrations are mockups, not screenshots.
+Target macOS 14 or later. This brief guides the [custom build](CUSTOM.md). For the included source preview, see [setup](SETUP.md). The illustrations are mockups, not screenshots.
 
 ## Compact view
 

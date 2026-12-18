@@ -1,46 +1,65 @@
 # HeadsUp Kit
 
-Build a small Mac widget that shows how much of your Claude Code and Codex plans you’ve used and when each limit resets.
+See how much of your Claude Code and Codex plans you’ve used without leaving your editor. A black pill sits around the MacBook notch, or at the top center of a display without one. Hover to see usage and reset times.
 
-**This is a design kit, not an app.** It includes a prompt, a specification and two mockups. There’s no executable, installer or download to run. A coding agent writes the app on your Mac.
+**Source preview.** Window Meter is included as Swift source. The offline demo and synthetic checks passed on Apple silicon. **Live readings have not been verified.** No prebuilt app or installer is included.
 
-## Start here
+**Want the look from the video?** See the [annotated personal layout and official logo sources](VISUAL-REFERENCE.md). It shows where the marks, session indicators, usage bars and resets sit. Window Meter uses original letter badges, has no session list and cannot spend reset credits.
 
-You need macOS 14 or later, Apple’s Command Line Tools and a coding agent that can work in a local folder. An offline demo needs no provider account. Live readings require a supported plan and a signed-in CLI for each source you choose.
+If a coding agent opened this link, start with [PROMPT.md](PROMPT.md). Offer the included widget first and the custom kit second.
 
-Give your agent the repository link and this instruction:
+| | Included app · recommended | Custom kit |
+|---|---|---|
+| Start with | [Window Meter setup](SETUP.md) | [Starter prompt](CUSTOM.md) |
+| What the agent does | Compiles and tests the included Swift source on your Mac | Writes a separate app from the [design brief](SPEC.md) |
+| What you choose | Claude Code, Codex, both or demo only | Layout, window labels and supported sources |
 
-> Start with [PROMPT.md](PROMPT.md). Build the offline demo in a new folder first. Show me the results before connecting either source. Ask before running commands, installing anything or changing settings.
+## Try it with your agent
 
-## What to build
+> Start with PROMPT.md. Show me both options. I’d like to see the included app’s demo first. Ask before running commands, connecting a provider or changing anything on my Mac.
 
-![Design sketch: two rings around a camera notch](assets/pill.svg)
+## Build it yourself
 
-The left ring represents Claude Code. The right ring represents Codex. Each shows the highest percentage used across that provider’s current windows. Hover to see each percentage, the local reset time and a countdown.
+Use macOS 14 or later and Apple’s Command Line Tools. Download and expand the source. In Terminal, open that folder and run:
 
-![Example panel with five-hour and weekly usage, reset times and optional Codex reset count](assets/panel.svg)
+```sh
+sh setup.sh
+```
 
-These drawings use invented values. [SPEC.md](SPEC.md) describes the layout and tests.
+This builds [Window Meter](App/Meter.swift) and runs offline checks. Copy the `Try offline:` command printed at the end. It opens a demo with invented values and no connections. [Setup and removal](SETUP.md) explains how to opt in to either source.
 
-## Choose either source or both
+![Design sketch of the compact usage rings](assets/pill.svg)
 
-- **Claude Code:** Use the documented status line. Readings depend on activity and plan support. Keep any existing status line intact.
-- **Codex:** Use the documented app-server read through a trusted CLI path you supply. The CLI can contact OpenAI. Extra reset counts are optional and read-only.
+![Design sketch of the hover panel with sample readings](assets/panel.svg)
 
-See [usage sources](USAGE-SOURCES.md) for the data each interface provides. The design excludes session tracking, account switching and automatic actions. Check your plan’s [terms](LEGAL.md) before enabling a live source.
+These are design sketches. The build generates actual demo previews locally.
 
-## Optional agent tip
+## What the rings mean
 
-This kit does not connect to an agent or monitor your account. For a one-time check, type only the window lengths, percentages and time left into a trusted chat. A hosted chat sends those numbers outside your Mac. Do not share account details or screenshots.
+Claude Code is on the left. Codex is on the right. Each ring shows the highest percentage used across the provider’s current windows. Color identifies the provider, not urgency. Gray means no fresh data.
 
-> Example: 5h window 88% used, 42 minutes left. Week 71% used, 18 hours left. Which resets first? Flag usage at 85% or more. Flag at least 20% unused with a day or less left. Mention a longer countdown only if I supply it. Don’t take action.
+- **Claude Code** supplies percentages through its status line after you opt in. Updates depend on Claude Code activity.
+- **Codex** uses the native CLI you select. Window Meter asks every five minutes. The CLI can contact OpenAI and write its own local logs. Leave this source off if that is not acceptable.
+- **Extra Codex resets** appear only when Codex reports a count. If available, the panel shows the earliest listed expiry. This is read-only. A normal window countdown is separate.
 
-Here the five-hour window resets first. The week has 29% left. These are ordinary renewals, not extra reset credits.
+Window Meter is an independent implementation. It shows plan usage, not individual coding sessions. No chat history, account switching, automatic resets or login items. See [data flow and limitations](USAGE-SOURCES.md) and [removal](SETUP.md#remove).
+
+## Choose your sources
+
+Hover over the pill and select **Settings**. Pause or resume a connected source. **Done** returns to the readings. Preferences last until you quit. The copper **CC** badge means Claude Code. The blue **CX** badge means Codex. Both are original labels, not provider logos.
+
+## Optional agent tip: check a snapshot
+
+The widget does not send warnings, connect to an agent or export data. This is a one-time check, not automatic monitoring. If you want help planning, type only the current percentage, window length and time left into a trusted chat. Sharing those numbers with a hosted agent sends them outside your Mac. Skip names, screenshots and account details.
+
+> Example only: 5h window 88% used, 42 minutes left. Week 71% used, 18 hours left. Which resets first? Flag usage at 85% or above. Flag at least 20% unused with a day or less left. Mention capacity returning in 15 minutes if at least half the window is used. If I supply a longer countdown, state it without guessing. Don’t take action.
+
+The five-hour window resets first. The week has 29% left. These are ordinary window resets, not extra credits. Use fresh values each time.
 
 ## Credits
 
 Design references: [Vibe Notch (formerly Claude Island)](https://github.com/farouqaldori/vibe-notch) for session status near the notch and [CodexBar](https://github.com/steipete/CodexBar) for menu bar usage meters. This kit includes no code or artwork from either project.
 
-[Credits and notices](CREDITS.md) · [MIT license](LICENSE)
+[Credits and notices](CREDITS.md) · [Legal notes](LEGAL.md) · [MIT license](LICENSE)
 
 Not affiliated with or endorsed by Anthropic or OpenAI.

@@ -1,0 +1,10 @@
+Window Meter | Reference projects
+
+Vibe Notch (formerly Claude Island), Apache-2.0: session status near the notch.
+CodexBar, MIT: menu bar usage meters.
+
+This independent implementation contains no code, icons, artwork or other
+materials from those projects. No upstream files were modified. Neither
+project sponsors this app. See CREDITS.md in the source kit for links and
+license notices. The app links only system libraries supplied with macOS.
+Optional external command-line tools are not included.

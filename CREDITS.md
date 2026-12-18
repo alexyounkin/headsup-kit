@@ -11,3 +11,7 @@ This kit contains no code or artwork from the projects below. They are reference
 | [Atoll](https://github.com/rutmehta/Atoll) | Notch layout | MIT |
 
 The [kit license](LICENSE) does not grant rights to third-party material. If you reuse anything from another project, check the exact revision and its license. Keep applicable copyright and license notices. For Apache-2.0 material, mark modified files and retain applicable NOTICE content.
+
+Window Meter is an independent Swift implementation. Its CC and CX badges are text labels, not provider logos. It links only system libraries. Neither external CLI is included. The app bundles [reference notices](App/ThirdPartyNotices.txt). No upstream files were modified or redistributed.
+
+The [personal layout diagrams](VISUAL-REFERENCE.md) are original illustrations. A and B stand in for provider marks. The official links are for identification and rights review, not a grant to redistribute artwork.

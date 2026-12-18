@@ -2,6 +2,8 @@
 
 Use only the two documented interfaces below. Start with both off. The user signs in through each provider’s own software. The widget must never handle sign-in material. If a source is not available, show that state and stop. Do not fall back to another method.
 
+**Preview status:** Both adapters passed synthetic tests only. No live readings or provider network behavior have been verified. [Setup](SETUP.md) explains how to opt in.
+
 ## Claude Code status line
 
 [Claude Code’s status-line guide](https://code.claude.com/docs/en/statusline) describes a command that receives JSON on standard input. The full object can include private session details. Parse only these fields in memory:
@@ -15,11 +17,15 @@ Percentages run from 0 to 100. Reset times are Unix seconds. Only forward window
 
 This requires an eligible plan and an active Claude Code session. Fields can appear only after a model reply and disappear after a reset. Do not send a prompt just to get a reading. This interface does not document an extra reset balance. If the user already has a status line, leave it unchanged and skip this source.
 
+Window Meter’s helper uses an owner-only named pipe, `local.windowmeter.standalone.fifo`, in the temporary folder. Other processes running as the same user could access it. Both ends must use the same temporary folder. If the widget is closed, it drops the update. If multiple sessions report, the latest update wins. The helper prints only a short percentage summary to the status line.
+
 The user can compare readings with [Claude Code’s `/usage` command](https://code.claude.com/docs/en/commands).
 
 ## Codex app-server
 
 Use the [documented app-server protocol](https://developers.openai.com/codex/app-server/) with a trusted local Codex executable that the user explicitly selects. Pass arguments directly, not through a shell. The CLI manages its own sign-in and can contact OpenAI. Review [CLI configuration](https://developers.openai.com/codex/config-reference/) before enabling it. Disable analytics and telemetry exporters for the child process without changing saved settings.
+
+Window Meter requests those overrides on each invocation. They do not prevent the CLI from creating local state and database logs. The widget itself does not save usage history or display raw CLI messages. It runs the CLI with a minimal environment and the default user home. Custom profiles and shell launchers are not supported. Leave this source off if you need a different profile or a guarantee of no local logs.
 
 1. Start `codex app-server` over standard input and output. Use newline-delimited JSON.
 2. Send `initialize` with a neutral client name and version. Wait for success, then send `initialized`.
