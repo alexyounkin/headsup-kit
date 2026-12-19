@@ -4,6 +4,8 @@ import Darwin
 struct Preferences {
     var claude = false
     var codex = false
+    var pace = false
+    var statusFile = false
 }
 
 struct Window: Codable, Equatable {
@@ -85,7 +87,7 @@ struct StatusInput: Decodable {
     struct Limits: Decodable {
         struct Entry: Decodable {
             let used_percentage: Double
-            let resets_at: Int
+            let resets_at: Int?
         }
         let five_hour: Entry?
         let seven_day: Entry?
