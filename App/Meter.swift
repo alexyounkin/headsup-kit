@@ -8,6 +8,7 @@ struct Board {
     var codex = Feed()
     var demo = false
     var preferences = Preferences()
+    var fileError = false
 
     static func sample(_ now: Int) -> Board {
         var board = Board(demo: true)
@@ -80,6 +81,13 @@ struct Pill: View {
             HStack {
                 badge(title == "Claude Code")
                 Text(title).font(.system(size: 14, weight: .semibold))
+                if board.preferences.pace, let time = feed.received,
+                   let week = rows.first(where: { $0.minutes == 10080 }) {
+                    Text("Week · " + Reading(title, week, at: time).label(now))
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(providerColor(title == "Claude Code"))
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                }
                 Spacer()
                 Text(feed.note(now)).foregroundStyle(.secondary)
             }
@@ -102,10 +110,13 @@ struct Pill: View {
         let on = board.preferences[keyPath: key]
         return Button(action: { change(key) }) {
             HStack(spacing: 10) {
-                badge(key == \.claude)
+                if key == \.pace || key == \.statusFile {
+                    Image(systemName: key == \.pace ? "gauge.medium" : "doc.text")
+                        .foregroundStyle(.mint).frame(width: 28)
+                } else { badge(key == \.claude) }
                 VStack(alignment: .leading, spacing: 3) {
                     Text(title).font(.system(size: 13, weight: .semibold))
-                    Text(available ? detail : "Not connected · see Setup").foregroundStyle(.white.opacity(0.72))
+                    Text(available || key == \.statusFile ? detail : "Not connected · see Setup").foregroundStyle(.white.opacity(0.72))
                 }
                 Spacer()
                 Capsule().fill(on ? Color.mint : Color.white.opacity(0.24))
@@ -120,11 +131,12 @@ struct Pill: View {
     }
 
     var options: some View {
-        VStack(alignment: .leading, spacing: 13) {
-            Text("SOURCES").tracking(1.3).font(.caption.bold()).foregroundStyle(.mint)
+        VStack(alignment: .leading, spacing: 7) {
             option("Claude Code", board.demo ? "Sample status line" : "Local status line", \.claude, available: allowedClaude || board.demo)
             option("Codex", board.demo ? "Sample app-server" : "CLI checks every 5 min · uses network", \.codex, available: allowedCodex || board.demo)
-            Text("Changes last until you quit.").foregroundStyle(.white.opacity(0.68))
+            option("Weekly pace", "Estimate when usage will run out", \.pace)
+            option("Local status file", board.demo ? "Unavailable in demo" : "Share usage with local tools until quit", \.statusFile, available: !board.demo)
+            if board.fileError { Text("Check status.json permissions · see Setup").foregroundStyle(.orange) }
         }
     }
 
@@ -198,6 +210,7 @@ final class MeterPanel: NSPanel {
 final class Overlay {
     let panel = MeterPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
     var pipe: StatusPipe?
+    let statusFile: StatusFile
     let allowedClaude: Bool
     var settings = false
     var generation = 0
@@ -208,7 +221,8 @@ final class Overlay {
     var screen: NSScreen?
     var host: FirstClick?
 
-    init(claude: Bool, cli: String?, demo: Bool) {
+    init(claude: Bool, cli: String?, demo: Bool, statusFile: StatusFile = StatusFile()) {
+        self.statusFile = statusFile
         allowedClaude = claude
         pipe = claude ? StatusPipe() : nil
         self.cli = cli
@@ -223,13 +237,21 @@ final class Overlay {
         panel.hidesOnDeactivate = false
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
         tick()
+        NotificationCenter.default.addObserver(self, selector: #selector(cleanup(_:)), name: NSApplication.willTerminateNotification, object: nil)
         #if !CHECK
         panel.orderFrontRegardless()
         Timer.scheduledTimer(timeInterval: 0.18, target: self, selector: #selector(tick), userInfo: nil, repeats: true)
         #endif
     }
 
+    @objc func cleanup(_ notification: Notification) { _ = statusFile.remove() }
+
+    func syncFile() {
+        board.fileError = !statusFile.publish(board, now: epoch())
+    }
+
     func change(_ key: WritableKeyPath<Preferences, Bool>) {
+        if key == \.statusFile && board.demo { return }
         if key == \.claude && !allowedClaude && !board.demo { return }
         if key == \.codex && cli == nil && !board.demo { return }
         board.preferences[keyPath: key].toggle()
@@ -244,6 +266,7 @@ final class Overlay {
             board.codex = board.preferences.codex ? (board.demo ? Board.sample(epoch()).codex :
                 Feed(status: "Waiting for next check")) : Feed()
         }
+        syncFile()
         lastPaint = 0
     }
 
@@ -284,6 +307,7 @@ final class Overlay {
             }
         }
         if expanded == over && screen == display && now == lastPaint { return }
+        if board.preferences.statusFile || board.fileError { syncFile() }
         expanded = over
         if !expanded { credits = false }
         screen = display

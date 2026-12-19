@@ -13,7 +13,7 @@ cp App/Info.plist "$app/Contents/"
 cp App/ThirdPartyNotices.txt "$app/Contents/Resources/"
 plutil -lint "$app/Contents/Info.plist"
 compile() {
-    xcrun swiftc -parse-as-library -swift-version 5 -target "$(uname -m)-apple-macos14.0" -O App/Meter.swift App/Usage.swift "$@"
+    xcrun swiftc -parse-as-library -swift-version 5 -target "$(uname -m)-apple-macos14.0" -O App/Meter.swift App/Usage.swift App/Pace.swift "$@"
 }
 compile -o "$app/Contents/MacOS/WindowMeter"
 codesign --force --sign - --timestamp=none "$app"

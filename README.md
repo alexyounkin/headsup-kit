@@ -48,9 +48,11 @@ Window Meter is an independent implementation. It shows plan usage, not individu
 
 Hover over the pill and select **Settings**. Pause or resume a connected source. **Done** returns to the readings. Preferences last until you quit. The copper **CC** badge means Claude Code. The blue **CX** badge means Codex. Both are original labels, not provider logos.
 
-## Optional agent tip: check a snapshot
+## Will your plan last until reset?
 
-The widget does not send warnings, connect to an agent or export data. This is a one-time check, not automatic monitoring. If you want help planning, type only the current percentage, window length and time left into a trusted chat. Sharing those numbers with a hosted agent sends them outside your Mac. Skip names, screenshots and account details.
+Two independent options in **Settings** start off. **Weekly pace** adds a short estimate beside each provider on hover. **Local status file** lets a tool on your Mac read current windows and estimates. The widget never connects to an agent or changes models.
+
+Use the [model routing guide](ROUTING.md) to plan which model to use for each task. Without a file, you can type a snapshot into a trusted chat. Sharing numbers with a hosted agent sends them outside your Mac. Skip names, screenshots and account details.
 
 > Example only: 5h window 88% used, 42 minutes left. Week 71% used, 18 hours left. Which resets first? Flag usage at 85% or above. Flag at least 20% unused with a day or less left. Mention capacity returning in 15 minutes if at least half the window is used. If I supply a longer countdown, state it without guessing. Don’t take action.
 

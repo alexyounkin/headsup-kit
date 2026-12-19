@@ -1,12 +1,60 @@
 import AppKit
 import SwiftUI
 
+func checkPace(_ now: Int, stage: URL) {
+    func week(_ used: Double, elapsed: Int = 302400) -> Window {
+        Window(minutes: 10080, used: used, reset: now + 604800 - elapsed)
+    }
+    func read(_ row: Window) -> Reading { Reading("claude", row, at: now) }
+    precondition(read(week(0, elapsed: 0)).pace == .onTrack)
+    precondition(read(week(20, elapsed: 299)).pace == .early)
+    precondition(read(week(20, elapsed: 300)).runOutAt == now + 1200)
+    precondition(read(week(50)).pace == .onTrack && read(week(50)).runOutAt == nil)
+    precondition(read(week(100)).pace == .exhausted)
+    precondition(read(week(10, elapsed: -1)).pace == .unknown)
+    let missing = StatusInput.windows(Data(#"{"rate_limits":{"five_hour":{"used_percentage":7}}}"#.utf8), now: now)
+    precondition(missing.count == 1 && read(missing[0]).pace == .unknown)
+    let dir = stage.appendingPathComponent(UUID().uuidString)
+    let url = dir.appendingPathComponent("status.json")
+    let file = StatusFile(directory: dir)
+    let fm = FileManager.default
+    func mode(_ path: URL) -> Int { try! fm.attributesOfItem(atPath: path.path)[.posixPermissions] as! Int }
+    func rows() -> [Reading] { try! JSONDecoder().decode([Reading].self, from: Data(contentsOf: url)) }
+    var b = Board()
+    precondition(!b.preferences.pace && !b.preferences.statusFile)
+    precondition(file.publish(b, now: now) && !fm.fileExists(atPath: url.path))
+    b.preferences.statusFile = true
+    b.demo = true
+    precondition(file.publish(b, now: now) && !fm.fileExists(atPath: url.path))
+    b.demo = false
+    b.claude.update([week(75)], at: now)
+    b.codex.update(missing + [Window(minutes: 300, used: 10, reset: now + 10)], at: now)
+    precondition(file.publish(b, now: now))
+    precondition(mode(dir) == 0o700 && mode(url) == 0o600)
+    precondition(!StatusFile(directory: dir).publish(b, now: now))
+    let json = try! JSONSerialization.jsonObject(with: Data(contentsOf: url)) as! [[String: Any]]
+    precondition(Set(json[0].keys) == ["provider", "minutes", "usedPercent", "resetAt", "receivedAt", "pace", "runOutAt"])
+    precondition(rows().count == 3 && rows()[0] == read(week(75)) && rows()[1].provider == "codex")
+    precondition(rows()[0].pace == .ahead && rows()[0].runOutAt == now + 100800)
+    precondition(file.publish(b, now: now + 10) && rows().count == 2 && rows()[0].receivedAt == now)
+    precondition(file.publish(b, now: now + 900) && rows().isEmpty)
+    b.preferences.statusFile = false
+    precondition(file.publish(b, now: now) && !fm.fileExists(atPath: url.path))
+    b.preferences.statusFile = true
+    precondition(file.publish(b, now: now) && file.remove() && !fm.fileExists(atPath: url.path))
+    try! fm.removeItem(at: dir)
+    try! fm.createSymbolicLink(at: dir, withDestinationURL: stage)
+    precondition(!file.publish(b, now: now))
+    try! fm.removeItem(at: dir)
+}
+
 @MainActor func check() {
     let now = epoch()
     let sample = """
     {"unrelated":"discard-me","rate_limits":{"five_hour":{"used_percentage":42.5,"resets_at":\(now+4320)},"seven_day":{"used_percentage":71,"resets_at":\(now+66000)}}}
     """
     precondition(StatusPipe.path.hasPrefix(FileManager.default.currentDirectoryPath + "/build/"))
+    checkPace(now, stage: URL(fileURLWithPath: StatusPipe.path).deletingLastPathComponent())
     let pipe = StatusPipe()!
     defer { unlink(StatusPipe.path) }
     func status(_ message: String) -> String {
@@ -80,13 +128,24 @@ import SwiftUI
     overlay.change(\.claude)
     overlay.change(\.codex)
     precondition(overlay.pipe == nil && overlay.board.claude.windows.count == 2 && overlay.board.codex.windows.count == 2)
-    let offline = Overlay(claude: false, cli: nil, demo: false)
+    let dir = URL(fileURLWithPath: StatusPipe.path).deletingLastPathComponent().appendingPathComponent(UUID().uuidString)
+    let offline = Overlay(claude: false, cli: nil, demo: false, statusFile: StatusFile(directory: dir))
+    offline.change(\.statusFile)
+    let path = dir.appendingPathComponent("status.json").path
+    precondition(FileManager.default.fileExists(atPath: path))
+    NotificationCenter.default.post(name: NSApplication.willTerminateNotification, object: offline)
+    precondition(!FileManager.default.fileExists(atPath: path))
+    try! FileManager.default.removeItem(at: dir)
     offline.change(\.claude)
     offline.change(\.codex)
     precondition(!offline.board.preferences.claude && !offline.board.preferences.codex)
-    for (name, expanded, gap) in [("demo", true, 180), ("notch", false, 180), ("flat", false, 0), ("empty", true, 0), ("settings", true, 180)] {
-        let view = Pill(board: name == "empty" ? Board() : board, now: now, gap: CGFloat(gap),
-                        height: gap == 0 ? 22 : 36, expanded: expanded, settings: name == "settings")
+    for (name, expanded, gap) in [("demo", true, 180), ("notch", false, 180), ("flat", false, 0), ("empty", true, 0), ("settings", true, 180), ("pace", true, 180)] {
+        var preview = name == "empty" ? Board() : board
+        if name == "settings" { preview.demo = false }
+        preview.preferences.pace = name == "pace"
+        if name == "pace" || name == "demo" { preview.claude.windows[1] = Window(minutes: 10080, used: 71, reset: now + 302400) }
+        let view = Pill(board: preview, now: now, gap: CGFloat(gap),
+                        height: gap == 0 ? 22 : 36, expanded: expanded, settings: name == "settings", allowedClaude: true, allowedCodex: true)
         let host = FirstClick(rootView: view)
         let size = host.fittingSize
         precondition(size.width >= CGFloat(gap + 60) && size.height >= 22)
@@ -96,5 +155,5 @@ import SwiftUI
         let stage = URL(fileURLWithPath: CommandLine.arguments[2]).deletingLastPathComponent()
         try! image.representation(using: .png, properties: [:])!.write(to: stage.appendingPathComponent("\(name).png"))
     }
-    print("Passed: status command → FIFO, fake app-server handshake → limits, reset count and expiry, source-only settings, offscreen hover, five panel renders")
+    print("Passed: status command → FIFO, fake app-server handshake → limits, reset count and expiry, settings, pace, private status file, offscreen hover, six panel renders")
 }
