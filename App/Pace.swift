@@ -37,14 +37,14 @@ struct Reading: Codable, Equatable {
 
     func label(_ now: Int) -> String {
         switch pace {
-        case .unknown: return "Pace unknown"
-        case .early: return "Too early"
-        case .onTrack: return "On track"
-        case .exhausted: return "Limit reached"
+        case .unknown: return "Pace · Unknown"
+        case .early: return "Pace · Too early"
+        case .onTrack: return "On pace"
+        case .exhausted: return "Pace · Limit reached"
         case .ahead:
-            guard let end = runOutAt, end > now else { return "Check usage" }
+            guard let end = runOutAt, end > now else { return "Pace · Check usage" }
             let date = Date(timeIntervalSince1970: Double(end))
-            return "Out ~" + date.formatted(.dateTime.weekday(.abbreviated).hour().minute())
+            return "Pace · Out ~" + date.formatted(.dateTime.weekday(.abbreviated).hour().minute())
         }
     }
 }

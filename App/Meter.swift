@@ -83,7 +83,7 @@ struct Pill: View {
                 Text(title).font(.system(size: 14, weight: .semibold))
                 if board.preferences.pace, let time = feed.received,
                    let week = rows.first(where: { $0.minutes == 10080 }) {
-                    Text("Week · " + Reading(title, week, at: time).label(now))
+                    Text(Reading(title, week, at: time).label(now))
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(providerColor(title == "Claude Code"))
                         .lineLimit(1).minimumScaleFactor(0.8)
