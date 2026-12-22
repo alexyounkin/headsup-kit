@@ -13,6 +13,7 @@ struct Reading: Codable, Equatable {
     let receivedAt: Int
     var pace = Pace.unknown
     var runOutAt: Int?
+    var unusedAtResetPercent: Int?
 
     init(_ provider: String, _ row: Window, at time: Int) {
         self.provider = provider
@@ -25,21 +26,32 @@ struct Reading: Codable, Equatable {
         let duration = minutes * 60
         let elapsed = duration - (reset - time)
         guard elapsed >= 0 else { return }
-        if row.used == 0 { pace = .onTrack; return }
+        if row.used == 0 {
+            pace = .onTrack
+            unusedAtResetPercent = 100
+            return
+        }
         guard elapsed >= min(300, duration / 10) else { pace = .early; return }
         guard row.used * Double(duration) > Double(elapsed * 100) else {
             pace = .onTrack
+            unusedAtResetPercent = Int((100 - row.used * Double(duration) / Double(elapsed)).rounded())
             return
         }
         pace = .ahead
         runOutAt = reset - duration + Int(Double(elapsed * 100) / row.used)
     }
 
+    var underPace: Int? {
+        guard let unusedAtResetPercent, unusedAtResetPercent >= 20,
+              let resetAt, minutes * 60 - (resetAt - receivedAt) >= 86400 else { return nil }
+        return unusedAtResetPercent
+    }
+
     func label(_ now: Int) -> String {
         switch pace {
         case .unknown: return "Pace · Unknown"
         case .early: return "Pace · Too early"
-        case .onTrack: return "On pace"
+        case .onTrack: return underPace.map { "Under pace · ~\($0)% unused at reset" } ?? "On pace"
         case .exhausted: return "Pace · Limit reached"
         case .ahead:
             guard let end = runOutAt, end > now else { return "Pace · Check usage" }

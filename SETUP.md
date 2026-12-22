@@ -77,7 +77,7 @@ Hover and select **Settings** to keep the panel open. Use **Done** to return. On
 
 You can practice in demo mode without connecting accounts. Changes are not saved after quit.
 
-**Weekly pace** and **Local status file** start off. **On pace** means the share used is no greater than the share of the week elapsed at the last reading. **Pace · Out ~Sun 7:22 PM** is an example of when you would run out at the same average rate. The estimate assumes steady use from one week before reset. It changes with new readings, not with the countdown.
+**Weekly pace** and **Local status file** start off. **On pace** means the share used is no greater than the share of the week elapsed at the last reading. **Pace · Out ~Sun 7:22 PM** is an example of when you would run out at the same average rate. **Under pace · ~35% unused at reset** appears from one day into the week when at least 20% would be left over at that rate. The estimate assumes steady use from one week before reset. It changes with new readings, not with the countdown.
 
 The [status file](ROUTING.md#optional-local-snapshot) is unavailable in demo mode. In normal mode it uses an owner-only folder (700) and file (600). Use one instance. Switching it off or quitting normally removes the file. If you see a permissions error or the app stops unexpectedly, quit all instances and check `~/Library/Application Support/Window Meter/status.json`. Delete only that file if it remains. Do not relax folder permissions.
 
