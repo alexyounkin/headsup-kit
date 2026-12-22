@@ -47,6 +47,14 @@ struct Reading: Codable, Equatable {
         return unusedAtResetPercent
     }
 
+    var speedUp: String? {
+        guard underPace != nil, usedPercent > 0, let resetAt else { return nil }
+        let elapsed = Double(minutes * 60 - (resetAt - receivedAt)), left = Double(resetAt - receivedAt)
+        let most = ((100 - usedPercent) * elapsed / (usedPercent * left) * 10 + 1e-6).rounded(.down) / 10
+        let rate = most > 10 ? "10x+" : "~\(most.formatted(.number.precision(.fractionLength(0...1))))x"
+        return "Use \(rate) your average rate so far to finish the week at zero"
+    }
+
     func label(_ now: Int) -> String {
         switch pace {
         case .unknown: return "Pace · Unknown"
