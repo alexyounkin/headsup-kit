@@ -50,7 +50,7 @@ Hover over the pill and select **Settings**. Pause or resume a connected source.
 
 ## Will your plan last until reset?
 
-Two independent options in **Settings** start off. With **Weekly pace** on, hover to see **On pace**, an estimate like **Pace · Out ~Sun 7:22 PM**, or **Under pace · ~35% unused at reset** when you have room to use more, beside each provider. **Local status file** lets a tool on your Mac read current windows and estimates. The widget never connects to an agent or changes models.
+Two independent options in **Settings** start off. With **Weekly pace** on, hover to see **On pace**, an estimate like **Pace · Out ~Sun 7:22 PM**, or **Under pace · ~35% unused at reset** when you have room to use more, beside each provider. Hover **Under pace** for how much faster you could go, such as **Use ~1.8x**. **Local status file** lets a tool on your Mac read current windows and estimates. The widget never connects to an agent or changes models.
 
 Use the [model routing guide](ROUTING.md) to plan which model to use for each task. Without a file, you can type a snapshot into a trusted chat. Sharing numbers with a hosted agent sends them outside your Mac. Skip names, screenshots and account details.
 

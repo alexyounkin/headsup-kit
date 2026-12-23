@@ -88,6 +88,7 @@ struct Pill: View {
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(reading.underPace == nil ? providerColor(title == "Claude Code") : .white.opacity(0.72))
                         .lineLimit(1).minimumScaleFactor(0.8)
+                        .help(reading.speedUp ?? "")
                 }
                 Spacer()
                 Text(feed.note(now)).foregroundStyle(.secondary)
@@ -236,6 +237,7 @@ final class Overlay {
         panel.backgroundColor = .clear
         panel.hasShadow = false
         panel.hidesOnDeactivate = false
+        panel.allowsToolTipsWhenApplicationIsInactive = true
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
         tick()
         NotificationCenter.default.addObserver(self, selector: #selector(cleanup(_:)), name: NSApplication.willTerminateNotification, object: nil)
